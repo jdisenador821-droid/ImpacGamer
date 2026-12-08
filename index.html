@@ -1,591 +1,645 @@
+
 <!DOCTYPE html>
 <html lang="es">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Impac Gamer - Tienda de Aplicaciones APK</title>
-
-<script src="https://www.google.com/recaptcha/api.js" async defer></script>
-
-<style>
-:root {
-    --bg-color:#0b0f19;
-    --card-bg:#161e2e;
-    --card-hover:#1f2a40;
-    --accent-blue:#38bdf8;
-    --accent-glow:rgba(56,189,248,.4);
-    --text-main:#f8fafc;
-    --text-muted:#94a3b8;
-    --btn-gradient:linear-gradient(135deg,#22c55e,#16a34a);
-    --btn-hover-gradient:linear-gradient(135deg,#16a34a,#15803d);
-    --btn-ready:linear-gradient(135deg,#eab308,#ca8a04);
-}
-
-* {
-    box-sizing:border-box;
-    margin:0;
-    padding:0;
-    font-family:'Segoe UI',Roboto,Helvetica,Arial,sans-serif;
-}
-
-body {
-    background:var(--bg-color);
-    color:var(--text-main);
-    line-height:1.6;
-    padding-bottom:50px;
-}
-
-/* PANTALLA DE EDAD */
-
-#age-gate {
-    position:fixed;
-    inset:0;
-    z-index:1000002;
-    background:
-      radial-gradient(circle at top,#162b43 0%,#0b0f19 65%);
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    padding:20px;
-    overflow-y:auto;
-}
-
-.age-box {
-    width:100%;
-    max-width:420px;
-    background:#161e2e;
-    padding:32px 22px;
-    border-radius:24px;
-    text-align:center;
-    box-shadow:0 0 35px rgba(56,189,248,.2);
-    border:1px solid rgba(56,189,248,.2);
-}
-
-.age-welcome {
-    color:#38bdf8;
-    font-size:30px;
-    font-weight:900;
-    letter-spacing:2px;
-    margin-bottom:24px;
-    text-shadow:0 0 15px rgba(56,189,248,.35);
-}
-
-.age-question {
-    color:white;
-    font-size:25px;
-    font-weight:900;
-    line-height:1.3;
-    margin-bottom:25px;
-}
-
-.age-btn {
-    width:100%;
-    padding:19px 12px;
-    border:none;
-    border-radius:14px;
-    font-size:17px;
-    font-weight:900;
-    cursor:pointer;
-    margin-bottom:13px;
-    transition:.25s;
-}
-
-.age-btn:hover {
-    transform:translateY(-2px);
-}
-
-.age-yes {
-    background:linear-gradient(135deg,#38bdf8,#0284c7);
-    color:#07111f;
-    box-shadow:0 5px 18px rgba(56,189,248,.25);
-}
-
-.age-no {
-    background:#263449;
-    color:white;
-    border:1px solid #40516a;
-}
-
-.terms-link {
-    display:inline-block;
-    margin-top:13px;
-    color:#38bdf8;
-    font-weight:700;
-    font-size:15px;
-    text-decoration:none;
-    cursor:pointer;
-}
-
-.terms-link:hover {
-    text-decoration:underline;
-}
-
-.age-warning {
-    display:none;
-    margin:0 0 18px;
-    padding:16px 12px;
-    background:rgba(56,189,248,.12);
-    border:1px solid #38bdf8;
-    border-radius:12px;
-    color:#38bdf8;
-    font-size:19px;
-    font-weight:900;
-    line-height:1.4;
-}
-
-.age-footer {
-    color:#94a3b8;
-    font-size:12px;
-    margin-top:25px;
-}
-
-.age-footer a {
-    color:#38bdf8;
-    text-decoration:none;
-}
-
-/* TERMINOS */
-
-#terms-page {
-    display:none;
-    position:fixed;
-    inset:0;
-    z-index:1000003;
-    background:#0b0f19;
-    overflow-y:auto;
-    padding:25px 15px;
-}
-
-.terms-container {
-    max-width:750px;
-    margin:auto;
-    background:#161e2e;
-    padding:25px 20px;
-    border-radius:18px;
-    border:1px solid rgba(56,189,248,.2);
-}
-
-.terms-container h1 {
-    color:#38bdf8;
-    text-align:center;
-    font-size:25px;
-    margin:15px 0 20px;
-}
-
-.terms-container h2 {
-    color:#38bdf8;
-    font-size:17px;
-    margin:23px 0 8px;
-}
-
-.terms-container p {
-    color:#cbd5e1;
-    font-size:14px;
-    margin-bottom:12px;
-    text-align:justify;
-}
-
-.terms-container ul {
-    color:#cbd5e1;
-    padding-left:22px;
-    font-size:14px;
-    margin-bottom:15px;
-}
-
-.terms-container li {
-    margin-bottom:7px;
-}
-
-.terms-progress {
-    color:#94a3b8;
-    font-size:13px;
-    text-align:center;
-    margin:20px 0;
-}
-
-.accept-terms-btn {
-    width:100%;
-    padding:17px 10px;
-    border:0;
-    border-radius:13px;
-    background:linear-gradient(135deg,#38bdf8,#0284c7);
-    color:#07111f;
-    font-weight:900;
-    font-size:16px;
-    cursor:pointer;
-    margin-top:15px;
-}
-
-.accept-terms-btn:disabled {
-    background:#334155;
-    color:#94a3b8;
-    cursor:not-allowed;
-}
-
-.terms-back {
-    display:block;
-    width:100%;
-    padding:13px;
-    margin-top:12px;
-    background:#263449;
-    color:white;
-    border:0;
-    border-radius:12px;
-    cursor:pointer;
-    font-weight:700;
-}
-
-/* CAPTCHA */
-
-#captcha-gate {
-    position:fixed;
-    inset:0;
-    z-index:999999;
-    background:#0b0f19;
-    display:none;
-    align-items:center;
-    justify-content:center;
-    padding:20px;
-}
-
-.captcha-box {
-    width:100%;
-    max-width:380px;
-    background:#161e2e;
-    border:none!important;
-    border-radius:20px;
-    padding:30px 20px;
-    text-align:center;
-    box-shadow:0 0 30px rgba(56,189,248,.2);
-}
-
-.captcha-box h2 {
-    margin-bottom:10px;
-    color:white;
-}
-
-.captcha-box p {
-    color:#94a3b8;
-    margin-bottom:22px;
-}
-
-.captcha-widget {
-    display:flex;
-    justify-content:center;
-    margin-bottom:10px;
-}
-
-#captcha-message {
-    margin-top:15px;
-    font-size:14px;
-    color:#fca5a5;
-}
-
-/* PAGINA PRINCIPAL */
-
-header {
-    background:linear-gradient(135deg,#090d16,#161e2e);
-    padding:20px;
-    text-align:center;
-    border-bottom:2px solid var(--accent-blue);
-    box-shadow:0 4px 20px rgba(0,0,0,.6);
-}
-
-header img {
-    max-width:240px;
-    width:100%;
-    height:auto;
-    filter:drop-shadow(0 0 8px var(--accent-glow));
-}
-
-.container {
-    max-width:800px;
-    margin:25px auto;
-    padding:0 15px;
-}
-
-h2.section-title {
-    font-size:22px;
-    margin-bottom:20px;
-    color:var(--text-main);
-    border-left:4px solid var(--accent-blue);
-    padding-left:10px;
-}
-
-.app-list {
-    display:flex;
-    flex-direction:column;
-    gap:15px;
-}
-
-.app-list-item {
-    background:var(--card-bg);
-    border-radius:16px;
-    padding:18px 20px;
-    display:flex;
-    align-items:center;
-    gap:20px;
-    cursor:pointer;
-    transition:all .25s ease;
-    border:1px solid rgba(56,189,248,.15);
-    box-shadow:0 4px 15px rgba(0,0,0,.3);
-}
-
-.app-list-item:hover {
-    background:var(--card-hover);
-    transform:translateY(-2px);
-    border-color:var(--accent-blue);
-}
-
-.list-logo {
-    width:70px;
-    height:70px;
-    border-radius:14px;
-    object-fit:cover;
-    border:2px solid var(--accent-blue);
-    flex-shrink:0;
-}
-
-.list-info h3 {
-    font-size:20px;
-    color:var(--text-main);
-    margin-bottom:4px;
-}
-
-.list-info p {
-    color:var(--text-muted);
-    font-size:14px;
-    margin-bottom:6px;
-}
-
-.stars {
-    color:#f59e0b;
-    font-size:14px;
-    letter-spacing:2px;
-}
-
-.app-detail {
-    display:none;
-    background:var(--card-bg);
-    border-radius:20px;
-    padding:30px 20px;
-    box-shadow:0 10px 30px rgba(0,0,0,.5);
-    border:1px solid rgba(56,189,248,.2);
-}
-
-.back-btn {
-    background:none;
-    border:none;
-    color:var(--accent-blue);
-    font-size:15px;
-    font-weight:bold;
-    cursor:pointer;
-    margin-bottom:20px;
-}
-
-.back-btn:hover {
-    text-decoration:underline;
-}
-
-.detail-header {
-    text-align:center;
-    margin-bottom:25px;
-}
-
-.detail-logo {
-    width:120px;
-    height:120px;
-    border-radius:24px;
-    object-fit:cover;
-    border:3px solid var(--accent-blue);
-    box-shadow:0 0 20px var(--accent-glow);
-    margin-bottom:15px;
-}
-
-.detail-header h1 {
-    font-size:26px;
-    margin-bottom:8px;
-}
-
-.meta-badge {
-    display:inline-block;
-    background:rgba(56,189,248,.1);
-    color:var(--accent-blue);
-    padding:6px 14px;
-    border-radius:20px;
-    font-size:13px;
-    font-weight:600;
-    margin-bottom:20px;
-    border:1px solid rgba(56,189,248,.3);
-}
-
-.download-btn {
-    display:block;
-    width:100%;
-    max-width:360px;
-    margin:0 auto 25px;
-    background:var(--btn-gradient);
-    color:white;
-    padding:16px 25px;
-    border-radius:35px;
-    text-decoration:none;
-    font-weight:700;
-    font-size:16px;
-    text-align:center;
-    box-shadow:0 6px 20px rgba(34,197,94,.35);
-    cursor:pointer;
-    border:1px solid rgba(255,255,255,.2);
-}
-
-.download-btn:hover {
-    background:var(--btn-hover-gradient);
-}
-
-.download-btn.ready {
-    background:var(--btn-ready);
-}
-
-.download-btn:disabled {
-    opacity:.75;
-    cursor:wait;
-}
-
-.content-section {
-    margin-top:25px;
-}
-
-.content-section h3 {
-    font-size:18px;
-    margin-bottom:12px;
-    border-left:4px solid var(--accent-blue);
-    padding-left:10px;
-}
-
-.app-description {
-    color:var(--text-muted);
-    font-size:15px;
-    margin-bottom:25px;
-    text-align:justify;
-}
-
-.video-container {
-    position:relative;
-    width:100%;
-    padding-bottom:56.25%;
-    height:0;
-    border-radius:12px;
-    overflow:hidden;
-    margin-bottom:25px;
-    background:#000;
-}
-
-.video-container iframe {
-    position:absolute;
-    top:0;
-    left:0;
-    width:100%;
-    height:100%;
-    border:0;
-}
-
-.screenshots-grid {
-    display:grid;
-    grid-template-columns:repeat(auto-fill,minmax(140px,1fr));
-    gap:12px;
-    margin-top:15px;
-}
-
-.screenshots-grid img {
-    width:100%;
-    height:110px;
-    object-fit:cover;
-    border-radius:10px;
-    border:1px solid rgba(255,255,255,.15);
-}
-
-.ad-container {
-    text-align:center;
-    margin:25px auto;
-    padding:10px;
-    background:rgba(22,30,46,.5);
-    border-radius:12px;
-    max-width:320px;
-}
-
-.smartlink-container {
-    text-align:center;
-    margin:20px auto;
-}
-
-.smartlink-container a {
-    color:var(--accent-blue);
-}
-
-footer {
-    text-align:center;
-    color:var(--text-muted);
-    font-size:13px;
-    margin-top:40px;
-    border-top:1px solid rgba(255,255,255,.1);
-    padding-top:20px;
-}
-
-.social-links {
-    display:flex;
-    justify-content:center;
-    align-items:center;
-    gap:22px;
-    margin:0 auto 20px;
-}
-
-.social-icon {
-    width:58px;
-    height:58px;
-    background:#000;
-    border-radius:50%;
-    display:flex;
-    justify-content:center;
-    align-items:center;
-    text-decoration:none;
-    border:1px solid rgba(255,255,255,.12);
-    transition:.25s;
-}
-
-.social-icon svg {
-    width:32px;
-    height:32px;
-    fill:white;
-}
-
-.social-icon:hover {
-    transform:translateY(-4px);
-    box-shadow:0 0 15px var(--accent-glow);
-}
-</style>
-
-<script data-cfasync="false" src="https://accountut.com/1/ca2f36ad9f1e2760933fa94b87082aca"></script>
-
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Impac Gamer - Tienda de Aplicaciones APK</title>
+
+    <script src="https://www.google.com/recaptcha/api.js?onload=onRecaptchaApiLoaded&render=explicit" async defer></script>
+
+    <style>
+        :root {
+            --bg-color: #0b0f19;
+            --card-bg: #161e2e;
+            --card-hover: #1f2a40;
+            --accent-blue: #38bdf8;
+            --accent-glow: rgba(56, 189, 248, 0.4);
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --btn-gradient: linear-gradient(135deg, #22c55e 0%, #16a34a 100%);
+            --btn-hover-gradient: linear-gradient(135deg, #16a34a 0%, #15803d 100%);
+            --btn-ready: linear-gradient(135deg, #eab308 0%, #ca8a04 100%);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            line-height: 1.6;
+            padding-bottom: 50px;
+        }
+
+        /* PANTALLAS DE ACCESO */
+        .gate-screen {
+            position: fixed;
+            inset: 0;
+            z-index: 999999;
+            background: #0b0f19;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 18px;
+        }
+
+        .gate-box {
+            width: 100%;
+            max-width: 440px;
+            max-height: 95vh;
+            overflow-y: auto;
+            background: #161e2e;
+            border-radius: 20px;
+            padding: 28px 20px;
+            text-align: center;
+            box-shadow: 0 0 30px rgba(56,189,248,.2);
+        }
+
+        .gate-box h2 {
+            color: white;
+            margin-bottom: 12px;
+            font-size: 24px;
+        }
+
+        .gate-box p {
+            color: #94a3b8;
+            margin-bottom: 20px;
+        }
+
+        .age-title {
+            font-size: 29px !important;
+            line-height: 1.25;
+            margin: 20px 0 !important;
+            color: #fff;
+        }
+
+        .gate-btn {
+            display: block;
+            width: 100%;
+            padding: 17px 12px;
+            margin: 14px 0;
+            border: none;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: 800;
+            cursor: pointer;
+            transition: .2s;
+        }
+
+        .gate-btn:hover {
+            transform: translateY(-2px);
+            filter: brightness(1.1);
+        }
+
+        .gate-btn-yes {
+            background: linear-gradient(135deg,#22c55e,#15803d);
+            color: white;
+        }
+
+        .gate-btn-no {
+            background: #991b1b;
+            color: white;
+        }
+
+        .terms-link {
+            display: inline-block;
+            margin-top: 15px;
+            color: #38bdf8;
+            font-size: 16px;
+            font-weight: bold;
+            text-decoration: underline;
+            cursor: pointer;
+        }
+
+        .terms-link:hover {
+            color: #7dd3fc;
+        }
+
+        .gate-warning {
+            display: none;
+            background: rgba(220,38,38,.15);
+            border: 1px solid #ef4444;
+            color: #fecaca;
+            border-radius: 12px;
+            padding: 15px;
+            margin-top: 15px;
+            font-weight: bold;
+        }
+
+        .gate-footer {
+            color: #94a3b8;
+            font-size: 12px;
+            margin-top: 25px;
+        }
+
+        /* TÉRMINOS */
+        #terms-gate {
+            display: none;
+        }
+
+        .terms-box {
+            width: 100%;
+            max-width: 650px;
+            height: 94vh;
+            background: #161e2e;
+            border: 1px solid rgba(56,189,248,.2);
+            border-radius: 18px;
+            padding: 18px;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 0 30px rgba(56,189,248,.15);
+        }
+
+        .terms-heading {
+            flex-shrink: 0;
+            text-align: center;
+            padding: 8px 0 15px;
+            border-bottom: 1px solid rgba(255,255,255,.12);
+        }
+
+        .terms-heading h2 {
+            color: white;
+            font-size: 23px;
+        }
+
+        .terms-heading p {
+            color: #94a3b8;
+            font-size: 13px;
+        }
+
+        .terms-scroll {
+            overflow-y: auto;
+            flex: 1;
+            min-height: 0;
+            padding: 18px 10px;
+            text-align: justify;
+            scrollbar-color: #38bdf8 #0b0f19;
+            scrollbar-width: thin;
+        }
+
+        .terms-scroll h3 {
+            color: #38bdf8;
+            font-size: 17px;
+            margin: 22px 0 8px;
+            text-align: left;
+        }
+
+        .terms-scroll h3:first-child {
+            margin-top: 0;
+        }
+
+        .terms-scroll p {
+            color: #cbd5e1;
+            font-size: 14px;
+            margin-bottom: 13px;
+        }
+
+        .terms-scroll ul {
+            color: #cbd5e1;
+            padding-left: 22px;
+            margin: 10px 0 16px;
+            font-size: 14px;
+        }
+
+        .terms-scroll li {
+            margin-bottom: 8px;
+        }
+
+        .terms-bottom-hint {
+            text-align: center;
+            color: #38bdf8;
+            font-size: 13px;
+            padding: 10px 0;
+            border-top: 1px solid rgba(255,255,255,.1);
+        }
+
+        /* ESTOS CONTROLES SOLO APARECEN AL LLEGAR AL FINAL */
+        #terms-actions {
+            display: none;
+            flex-shrink: 0;
+            padding-top: 12px;
+            border-top: 1px solid rgba(255,255,255,.12);
+            max-height: 43%;
+            overflow-y: auto;
+        }
+
+        .terms-check {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            text-align: left;
+            color: #e2e8f0;
+            font-size: 14px;
+            margin: 12px 2px;
+        }
+
+        .terms-check input {
+            width: 19px;
+            height: 19px;
+            flex-shrink: 0;
+            accent-color: #22c55e;
+            margin-top: 2px;
+        }
+
+        .terms-accept {
+            background: linear-gradient(135deg,#22c55e,#15803d);
+            color: white;
+        }
+
+        .terms-reject {
+            background: #991b1b;
+            color: white;
+        }
+
+        #terms-message {
+            color: #fca5a5;
+            font-size: 13px;
+            text-align: center;
+            margin: 8px 0;
+            font-weight: bold;
+        }
+
+        /* CAPTCHA */
+        #captcha-gate {
+            display: none;
+        }
+
+        .captcha-box {
+            width: 100%;
+            max-width: 380px;
+            background: #161e2e;
+            border-radius: 20px;
+            padding: 30px 20px;
+            text-align: center;
+            box-shadow: 0 0 30px rgba(56,189,248,.2);
+        }
+
+        .captcha-box h2 {
+            margin-bottom: 10px;
+            color: white;
+        }
+
+        .captcha-box p {
+            color: #94a3b8;
+            margin-bottom: 22px;
+        }
+
+        .captcha-widget {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 10px;
+        }
+
+        #captcha-message {
+            margin-top: 15px;
+            font-size: 14px;
+            color: #fca5a5;
+        }
+
+        /* PÁGINA ORIGINAL */
+        header {
+            background: linear-gradient(135deg, #090d16 0%, #161e2e 100%);
+            padding: 20px;
+            text-align: center;
+            border-bottom: 2px solid var(--accent-blue);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.6);
+        }
+
+        header img {
+            max-width: 240px;
+            width: 100%;
+            height: auto;
+            filter: drop-shadow(0 0 8px var(--accent-glow));
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 25px auto;
+            padding: 0 15px;
+        }
+
+        h2.section-title {
+            font-size: 22px;
+            margin-bottom: 20px;
+            color: var(--text-main);
+            border-left: 4px solid var(--accent-blue);
+            padding-left: 10px;
+        }
+
+        .app-list {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .app-list-item {
+            background-color: var(--card-bg);
+            border-radius: 16px;
+            padding: 18px 20px;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            cursor: pointer;
+            transition: all 0.25s ease;
+            border: 1px solid rgba(56, 189, 248, 0.15);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+        }
+
+        .app-list-item:hover {
+            background-color: var(--card-hover);
+            transform: translateY(-2px);
+            border-color: var(--accent-blue);
+        }
+
+        .list-logo {
+            width: 70px;
+            height: 70px;
+            border-radius: 14px;
+            object-fit: cover;
+            border: 2px solid var(--accent-blue);
+            flex-shrink: 0;
+        }
+
+        .list-info h3 {
+            font-size: 20px;
+            color: var(--text-main);
+            margin-bottom: 4px;
+        }
+
+        .list-info p {
+            color: var(--text-muted);
+            font-size: 14px;
+            margin-bottom: 6px;
+        }
+
+        .stars {
+            color: #f59e0b;
+            font-size: 14px;
+            letter-spacing: 2px;
+        }
+
+        .app-detail {
+            display: none;
+            background-color: var(--card-bg);
+            border-radius: 20px;
+            padding: 30px 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            border: 1px solid rgba(56, 189, 248, 0.2);
+        }
+
+        .back-btn {
+            background: none;
+            border: none;
+            color: var(--accent-blue);
+            font-size: 15px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-bottom: 20px;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .back-btn:hover {
+            text-decoration: underline;
+        }
+
+        .detail-header {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        .detail-logo {
+            width: 120px;
+            height: 120px;
+            border-radius: 24px;
+            object-fit: cover;
+            border: 3px solid var(--accent-blue);
+            box-shadow: 0 0 20px var(--accent-glow);
+            margin-bottom: 15px;
+        }
+
+        .detail-header h1 {
+            font-size: 26px;
+            margin-bottom: 8px;
+            color: var(--text-main);
+        }
+
+        .meta-badge {
+            display: inline-block;
+            background: rgba(56, 189, 248, 0.1);
+            color: var(--accent-blue);
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 20px;
+            border: 1px solid rgba(56, 189, 248, 0.3);
+        }
+
+        .download-btn {
+            display: block;
+            width: 100%;
+            max-width: 360px;
+            margin: 0 auto 25px auto;
+            background: var(--btn-gradient);
+            color: white;
+            padding: 16px 25px;
+            border-radius: 35px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 16px;
+            text-align: center;
+            box-shadow: 0 6px 20px rgba(34, 197, 94, 0.35);
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            letter-spacing: 0.5px;
+        }
+
+        .download-btn:hover {
+            background: var(--btn-hover-gradient);
+            transform: translateY(-3px);
+        }
+
+        .download-btn.ready {
+            background: var(--btn-ready);
+        }
+
+        .download-btn:disabled {
+            opacity: 0.75;
+            cursor: wait;
+            transform: none;
+        }
+
+        .content-section {
+            margin-top: 25px;
+        }
+
+        .content-section h3 {
+            font-size: 18px;
+            margin-bottom: 12px;
+            color: var(--text-main);
+            border-left: 4px solid var(--accent-blue);
+            padding-left: 10px;
+        }
+
+        .app-description {
+            color: var(--text-muted);
+            font-size: 15px;
+            margin-bottom: 25px;
+            text-align: justify;
+        }
+
+        .video-container {
+            position: relative;
+            width: 100%;
+            padding-bottom: 56.25%;
+            height: 0;
+            border-radius: 12px;
+            overflow: hidden;
+            margin-bottom: 25px;
+            background: #000;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+        }
+
+        .video-container iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: 0;
+        }
+
+        .screenshots-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+            gap: 12px;
+            margin-top: 15px;
+        }
+
+        .screenshots-grid img {
+            width: 100%;
+            height: 110px;
+            object-fit: cover;
+            border-radius: 10px;
+            border: 1px solid rgba(255,255,255,0.15);
+            transition: transform 0.2s ease;
+        }
+
+        .screenshots-grid img:hover {
+            transform: scale(1.03);
+            border-color: var(--accent-blue);
+        }
+
+        .ad-container {
+            text-align: center;
+            margin: 25px auto;
+            padding: 10px;
+            background: rgba(22, 30, 46, 0.5);
+            border-radius: 12px;
+            max-width: 320px;
+        }
+
+        .smartlink-container {
+            text-align: center;
+            margin: 20px auto;
+        }
+
+        .smartlink-container a {
+            color: var(--accent-blue);
+        }
+
+        footer {
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 13px;
+            margin-top: 40px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            padding-top: 20px;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 22px;
+            margin: 0 auto 20px;
+        }
+
+        .social-icon {
+            width: 58px;
+            height: 58px;
+            background: #000;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-decoration: none;
+            border: 1px solid rgba(255,255,255,0.12);
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+        }
+
+        .social-icon svg {
+            width: 32px;
+            height: 32px;
+            fill: white;
+        }
+
+        .social-icon:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 0 15px var(--accent-glow);
+        }
+
+        @media (max-width: 480px) {
+            .terms-box {
+                padding: 12px;
+                height: 96vh;
+            }
+
+            .terms-scroll {
+                padding: 14px 7px;
+            }
+
+            .terms-scroll p,
+            .terms-scroll li {
+                font-size: 13px;
+            }
+
+            .gate-box {
+                padding: 24px 16px;
+            }
+        }
+    </style>
+
+    <!-- Popunder original -->
+    <script data-cfasync="false" src="https://accountut.com/1/ca2f36ad9f1e2760933fa94b87082aca"></script>
 </head>
+
 <body>
 
 <!-- PANTALLA DE EDAD -->
+<div id="age-gate" class="gate-screen">
+    <div class="gate-box">
+        <h2>BIENVENIDO</h2>
 
-<div id="age-gate">
-    <div class="age-box">
+        <h1 class="age-title">¿ERES MAYOR DE 18 AÑOS?</h1>
 
-        <div class="age-welcome">BIENVENIDO</div>
+        <p>
+            Antes de entrar a Impac Gamer, revisa nuestros términos y condiciones.
+        </p>
 
-        <h1 class="age-question">¿ERES MAYOR DE 18 AÑOS?</h1>
-
-        <div id="age-warning" class="age-warning">
-            PRIMERO DEBES LEER LOS TÉRMINOS Y CONDICIONES
-        </div>
-
-        <button class="age-btn age-yes" onclick="confirmAge(true)">
+        <button class="gate-btn gate-btn-yes" onclick="confirmAdult()">
             SÍ, SOY MAYOR DE 18 AÑOS
         </button>
 
-        <button class="age-btn age-no" onclick="confirmAge(false)">
+        <button class="gate-btn gate-btn-no" onclick="blockAccess('Has indicado que eres menor de 18 años. No puedes continuar.')">
             NO, SOY MENOR DE 18 AÑOS
         </button>
 
@@ -593,249 +647,74 @@ footer {
             LEER TÉRMINOS Y CONDICIONES
         </a>
 
-        <div class="age-footer">
-            <p><a href="https://www.instagram.com/its.jezu/" target="_blank" rel="noopener noreferrer">Instagram</a></p>
-            <p>© 2026 Impac Gamer. Todos los derechos reservados.</p>
+        <div id="age-warning" class="gate-warning">
+            PRIMERO DEBES LEER LOS TÉRMINOS Y CONDICIONES.
         </div>
 
+        <div class="gate-footer">
+            Instagram: @its.jezu<br>
+            © 2026 Impac Gamer. Todos los derechos reservados.
+        </div>
     </div>
 </div>
 
-<!-- TERMINOS Y CONDICIONES -->
+<!-- PANTALLA DE TÉRMINOS -->
+<div id="terms-gate" class="gate-screen">
+    <div class="terms-box">
 
-<div id="terms-page">
-    <div class="terms-container">
-
-        <h1>📜 TÉRMINOS Y CONDICIONES</h1>
-
-        <p>
-        Última actualización: diciembre de 2026.
-        Bienvenido a Impac Gamer. Este documento establece las condiciones
-        generales de navegación y utilización de esta página web.
-        Lee cuidadosamente todo el contenido antes de continuar.
-        </p>
-
-        <h2>1. Aceptación de los términos</h2>
-        <p>
-        Al navegar por Impac Gamer, el visitante declara haber leído
-        y aceptado las condiciones aplicables al uso del sitio.
-        Si no está de acuerdo, deberá abandonar la página.
-        La aceptación de estos términos no sustituye ninguna autorización
-        o requisito legal que resulte aplicable.
-        </p>
-
-        <h2>2. Edad de los visitantes</h2>
-        <p>
-        Esta página solicita una confirmación de mayoría de edad
-        antes de permitir el acceso. El visitante debe responder
-        honestamente. La selección de un botón constituye únicamente
-        una declaración del propio visitante y no representa una
-        verificación oficial de identidad o edad.
-        </p>
-
-        <h2>3. Aplicaciones de terceros</h2>
-        <p>
-        Impac Gamer presenta información y enlaces relacionados con
-        aplicaciones desarrolladas por terceros. Los nombres, marcas,
-        logotipos y derechos correspondientes pertenecen a sus respectivos
-        propietarios y desarrolladores.
-        </p>
-        <p>
-        Impac Gamer no debe interpretarse como el desarrollador oficial,
-        propietario o representante de las aplicaciones mencionadas,
-        salvo que exista una autorización expresa.
-        </p>
-
-        <h2>4. Aplicaciones modificadas y archivos APK</h2>
-        <p>
-        Algunos enlaces pueden hacer referencia a versiones modificadas
-        de aplicaciones de terceros. Las modificaciones pueden alterar
-        funciones, permisos, comportamiento, seguridad o compatibilidad
-        de los programas originales.
-        </p>
-        <p>
-        No se garantiza que una versión modificada sea oficial,
-        segura, estable, compatible o autorizada por su desarrollador.
-        La distribución de archivos modificados puede estar sujeta
-        a derechos de autor, licencias y otras restricciones legales.
-        No se debe interpretar la publicación de un enlace como
-        prueba de autorización del titular de los derechos.
-        </p>
-
-        <h2>5. Propiedad intelectual</h2>
-        <p>
-        Los derechos de autor, marcas registradas, diseños, códigos,
-        imágenes y demás elementos de terceros continúan perteneciendo
-        a sus respectivos titulares. La publicación de información
-        sobre una aplicación no transfiere derechos de propiedad
-        intelectual a Impac Gamer.
-        </p>
-        <p>
-        No se autoriza a los visitantes a copiar, redistribuir,
-        modificar o comercializar contenido protegido sin contar
-        con los permisos correspondientes.
-        </p>
-
-        <h2>6. Seguridad de los archivos</h2>
-        <p>
-        Antes de instalar cualquier archivo APK, el usuario debe
-        comprobar su procedencia, permisos, integridad y reputación.
-        Los archivos procedentes de fuentes no oficiales pueden
-        representar riesgos para la privacidad y seguridad del dispositivo.
-        </p>
-        <p>
-        Se recomienda utilizar aplicaciones de fuentes oficiales
-        y mantener actualizado el sistema operativo y las herramientas
-        de protección del dispositivo.
-        </p>
-
-        <h2>7. Enlaces externos</h2>
-        <p>
-        Este sitio puede incluir enlaces hacia plataformas externas
-        como servicios de alojamiento de archivos, páginas de descarga,
-        redes sociales y otros sitios web.
-        Cada plataforma externa cuenta con sus propias condiciones,
-        políticas de privacidad y reglas de funcionamiento.
-        </p>
-        <p>
-        Impac Gamer no controla necesariamente el contenido,
-        disponibilidad, seguridad o políticas de esos servicios.
-        Comprueba siempre que estás visitando el sitio correcto.
-        </p>
-
-        <h2>8. Publicidad</h2>
-        <p>
-        La página puede mostrar anuncios y enlaces publicitarios
-        proporcionados por redes externas. Algunos proveedores pueden
-        utilizar cookies o tecnologías similares conforme a sus
-        propias políticas. Los anuncios no representan necesariamente
-        una recomendación o aprobación de Impac Gamer.
-        </p>
-
-        <h2>9. Privacidad y datos personales</h2>
-        <p>
-        Durante la navegación pueden intervenir servicios de terceros,
-        como sistemas de verificación CAPTCHA, proveedores de publicidad
-        y plataformas externas. Estos servicios pueden procesar datos
-        técnicos de acuerdo con sus propias políticas de privacidad.
-        </p>
-        <p>
-        No introduzcas contraseñas, información bancaria ni datos
-        personales sensibles en páginas externas que no hayas verificado.
-        Para conocer el tratamiento de datos realizado por cada proveedor,
-        consulta sus avisos de privacidad correspondientes.
-        </p>
-
-        <h2>10. Disponibilidad del sitio</h2>
-        <p>
-        Impac Gamer puede realizar tareas de mantenimiento,
-        modificaciones, actualizaciones o cambios en los enlaces
-        y en la presentación de las aplicaciones.
-        Por ello, no se garantiza que todos los servicios o enlaces
-        permanezcan disponibles permanentemente.
-        </p>
-
-        <h2>11. Uso responsable</h2>
-        <p>
-        Los visitantes deben utilizar esta página de manera responsable
-        y respetar las leyes aplicables, los derechos de terceros,
-        las condiciones de los desarrolladores y las políticas
-        de las plataformas utilizadas.
-        </p>
-
-        <h2>12. Reportes de contenido</h2>
-        <p>
-        Si un titular de derechos considera que algún contenido
-        o enlace publicado infringe sus derechos, puede solicitar
-        una revisión a través de los medios de contacto disponibles
-        en los canales oficiales de Impac Gamer.
-        Las solicitudes serán revisadas y se tomarán las medidas
-        que correspondan.
-        </p>
-
-        <h2>13. Modificaciones de los términos</h2>
-        <p>
-        Impac Gamer puede actualizar este documento para reflejar
-        cambios en el funcionamiento de la página, sus servicios
-        o las disposiciones legales aplicables. La fecha de
-        actualización aparecerá al inicio del documento.
-        </p>
-
-        <h2>14. Contacto</h2>
-        <p>
-        Para consultas relacionadas con la página, sus enlaces
-        o el contenido publicado, puedes utilizar el perfil
-        de Instagram oficial:
-        </p>
-        <p>
-        Instagram: @its.jezu
-        </p>
-
-        <h2>15. Confirmación final</h2>
-        <p>
-        Al pulsar el botón de aceptación, confirmas que has tenido
-        la oportunidad de leer este documento y que aceptas las
-        condiciones de uso aquí descritas. La aceptación no supone
-        renuncia a los derechos que te correspondan por ley ni
-        elimina las obligaciones legales de Impac Gamer o de terceros.
-        </p>
-
-        <div class="terms-progress" id="terms-progress">
-            Desplázate hasta el final para habilitar la aceptación.
+        <div class="terms-heading">
+            <h2>TÉRMINOS Y CONDICIONES</h2>
+            <p>Impac Gamer - Lee todo el documento antes de continuar.</p>
         </div>
 
-        <button id="accept-terms" class="accept-terms-btn"
-                disabled onclick="acceptTerms()">
-            🔒 LEE HASTA EL FINAL PARA ACEPTAR
-        </button>
+        <div class="terms-scroll" id="terms-scroll">
 
-        <button class="terms-back" onclick="closeTerms()">
-            ← VOLVER
-        </button>
+            <h3>1. BIENVENIDA A IMPAC GAMER</h3>
+            <p>
+                Bienvenido a Impac Gamer. Este sitio web tiene como finalidad presentar información,
+                novedades, demostraciones y enlaces relacionados con aplicaciones para dispositivos
+                compatibles. Al visitar esta página, navegar por sus secciones o utilizar sus enlaces,
+                debes hacerlo de manera responsable y respetando las condiciones descritas en este
+                documento.
+            </p>
+            <p>
+                Estos términos explican las reglas generales de navegación, el funcionamiento de los
+                enlaces, las responsabilidades del visitante y algunas consideraciones importantes
+                sobre aplicaciones distribuidas por terceros. Te recomendamos leer cada apartado con
+                atención antes de continuar.
+            </p>
 
-    </div>
-</div>
+            <h3>2. ALCANCE DEL SITIO</h3>
+            <p>
+                Impac Gamer funciona como una página informativa y de referencia sobre aplicaciones
+                y contenido digital. La información publicada puede incluir nombres de aplicaciones,
+                versiones, descripciones, imágenes, videos demostrativos y enlaces externos.
+            </p>
+            <p>
+                El contenido puede cambiar con el tiempo. Una aplicación puede actualizarse,
+                desaparecer, cambiar de versión o dejar de estar disponible mediante un proveedor
+                externo. Por esa razón, no se garantiza que todos los datos permanezcan iguales
+                permanentemente.
+            </p>
 
-<!-- CAPTCHA ORIGINAL -->
+            <h3>3. EDAD Y USO DEL SITIO</h3>
+            <p>
+                La pantalla de edad solicita al visitante declarar si tiene 18 años o más. Esta
+                declaración es una confirmación realizada por el propio visitante y no constituye
+                una verificación oficial de identidad ni una comprobación documental de edad.
+            </p>
+            <p>
+                Si eres menor de edad, no debes declarar falsamente que eres mayor para entrar.
+                Debes abandonar el proceso de acceso y seguir las indicaciones de tu madre, padre
+                o tutor. La pantalla de edad no sustituye los requisitos legales que puedan aplicar
+                a determinados contenidos, servicios o aplicaciones.
+            </p>
 
-<div id="captcha-gate">
-    <div class="captcha-box">
-        <h2>🛡️ Bienvenido a ImpacWeb</h2>
-        <p>Completa la verificación para entrar a nuestra página.</p>
-
-        <div class="captcha-widget">
-            <div class="g-recaptcha"
-                 data-sitekey="6LdsjRouAAAAACiLjXP1Tysegc3ypPBy6LoQk1Xw"
-                 data-callback="onCaptchaSuccess">
-            </div>
-        </div>
-
-        <div id="captcha-message"></div>
-    </div>
-</div>
-
-<!-- CONTENIDO ORIGINAL -->
-
-<div id="site-content" style="display:none;">
-
-<header>
-    <img src="file_00000000d7d081f5bfd9d0a5e0021d11.png"
-         alt="Impac Gamer Logo">
-</header>
-
-<div class="container">
-
-<div id="home-view">
-    <h2 class="section-title">Aplicaciones Destacadas</h2>
-
-    <div class="app-list">
-
-        <div class="app-list-item" onclick="showApp('org24')">
-            <img src="file_00000000d25081f5b9a13a3a9e06e0f3.png"
-                 alt="ORG 2024 Logo" class="list-logo">
-            <div class="list-info">
-                <h3>ORG 2024 Premium</h3>
-                <p>Ver: 2024.1.0 • Actualizado ago 2026</p>
-                <div class="stars">★★★★★</div>
-            </div>
- 
+            <h3>4. APLICACIONES APK DE TERCEROS</h3>
+            <p>
+                Algunas aplicaciones mencionadas en Impac Gamer pueden estar alojadas en servicios
+                externos o haber sido desarrolladas por personas o empresas ajenas a este sitio.
+                Un archivo APK es un paquete de instalación utilizado por el sistema Android.
+            </p>
+            <p>
+                Instalar aplicaciones desde fuentes distintas a las tiendas ofi
