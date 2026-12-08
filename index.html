@@ -908,6 +908,306 @@
 
 </div>
 
+<!-- ===== SECCIÓN ESPECIAL: CHIVAS VS CRUZ AZUL ===== -->
+
+<style>
+#ig-match-section {
+    margin: 35px auto;
+    max-width: 800px;
+    padding: 0 15px;
+    color: #f8fafc;
+    font-family: 'Segoe UI', Arial, sans-serif;
+}
+
+.ig-match-card {
+    background: #161e2e;
+    border: 1px solid rgba(56,189,248,.25);
+    border-radius: 16px;
+    padding: 15px;
+    cursor: pointer;
+    text-align: center;
+}
+
+.ig-match-card img,
+.ig-match-hero {
+    width: 100%;
+    height: auto;
+    display: block;
+    border-radius: 12px;
+}
+
+.ig-match-card h2 {
+    color: #38bdf8;
+    margin: 15px 0 5px;
+}
+
+.ig-match-card p {
+    color: #94a3b8;
+}
+
+.ig-match-open {
+    background: #168bd0;
+    color: white;
+    border: 0;
+    border-radius: 30px;
+    padding: 13px 25px;
+    font-weight: bold;
+    margin-top: 15px;
+    cursor: pointer;
+}
+
+#ig-match-article {
+    display: none;
+    background: #111c2e;
+    border-radius: 16px;
+    padding: 20px;
+    margin-top: 20px;
+    border: 1px solid rgba(56,189,248,.2);
+}
+
+#ig-match-article h1 {
+    color: #38bdf8;
+    text-align: center;
+    margin: 20px 0;
+}
+
+#ig-match-article h2 {
+    color: #38bdf8;
+    margin: 25px 0 10px;
+}
+
+#ig-match-article p {
+    color: #d1d5db;
+    line-height: 1.8;
+    text-align: justify;
+    margin-bottom: 16px;
+}
+
+.ig-match-ad {
+    min-height: 100px;
+    margin: 25px auto;
+    padding: 15px;
+    text-align: center;
+    background: rgba(22,30,46,.7);
+    border-radius: 12px;
+}
+
+.ig-match-live {
+    display: block;
+    width: 100%;
+    padding: 17px 10px;
+    margin-top: 30px;
+    border: 0;
+    border-radius: 35px;
+    background: #26364d;
+    color: #94a3b8;
+    font-size: 17px;
+    font-weight: bold;
+    cursor: not-allowed;
+}
+
+.ig-match-back {
+    background: none;
+    border: none;
+    color: #38bdf8;
+    font-size: 15px;
+    font-weight: bold;
+    padding: 10px 0 20px;
+    cursor: pointer;
+}
+</style>
+
+<section id="ig-match-section">
+
+    <!-- IMAGEN AL FINAL DE LA PÁGINA PRINCIPAL -->
+    <div class="ig-match-card" id="ig-match-preview"
+         onclick="igOpenMatch()">
+
+        <img
+          src="IMG_9372d7d1-4842-4ab2-adc2-f03fde6fd9b7.jpg"
+          alt="Especial Chivas contra Cruz Azul">
+
+        <h2>CHIVAS VS CRUZ AZUL</h2>
+        <p>Conoce la historia y la previa de este encuentro.</p>
+
+        <button class="ig-match-open" type="button">
+            LEER ARTÍCULO COMPLETO
+        </button>
+    </div>
+
+    <!-- PÁGINA DEL ARTÍCULO -->
+    <article id="ig-match-article">
+
+        <button class="ig-match-back" onclick="igCloseMatch()">
+            ← VOLVER A IMPAC GAMER
+        </button>
+
+        <img class="ig-match-hero"
+          src="IMG_9372d7d1-4842-4ab2-adc2-f03fde6fd9b7.jpg"
+          alt="Chivas vs Cruz Azul">
+
+        <h1>CHIVAS VS CRUZ AZUL</h1>
+
+        <h2>Un encuentro con mucha historia</h2>
+
+        <p>
+        Cuando Chivas y Cruz Azul se enfrentan, la atención de los
+        aficionados al fútbol mexicano aumenta. Son dos clubes con
+        una gran historia, una afición que los acompaña y una identidad
+        que los hace especiales dentro de la Liga MX.
+        </p>
+
+        <p>
+        Chivas representa una tradición muy particular del fútbol
+        mexicano. Su historia, sus colores rojiblancos y el apoyo
+        de sus seguidores han convertido al equipo en uno de los
+        clubes más reconocidos del país.
+        </p>
+
+        <p>
+        Por su parte, Cruz Azul cuenta con una trayectoria importante,
+        títulos y momentos que forman parte de la memoria de sus
+        aficionados. La Máquina siempre busca competir y demostrar
+        su capacidad en los partidos importantes.
+        </p>
+
+        <h2>La historia de Chivas</h2>
+
+        <p>
+        El Guadalajara es uno de los equipos históricos de México.
+        A lo largo de los años ha conseguido campeonatos de liga
+        y ha protagonizado grandes momentos. Su identidad está
+        relacionada con una tradición que ha pasado de generación
+        en generación.
+        </p>
+
+        <p>
+        Cada torneo representa una nueva oportunidad para buscar
+        otro campeonato. Los seguidores rojiblancos esperan ver
+        a su equipo competir con intensidad y defender sus colores
+        en cada encuentro.
+        </p>
+
+        <h2>La historia de Cruz Azul</h2>
+
+        <p>
+        Cruz Azul también ha construido una historia destacada
+        dentro del fútbol mexicano. Sus campeonatos y sus participaciones
+        en partidos decisivos forman parte de su legado deportivo.
+        </p>
+
+        <p>
+        La afición celeste mantiene la ilusión de ver a su equipo
+        levantar nuevos trofeos y seguir sumando capítulos importantes
+        a su historia.
+        </p>
+
+        <h2>Un partido que despierta emociones</h2>
+
+        <p>
+        Este enfrentamiento reúne dos estilos, dos aficiones y
+        muchas expectativas. Cada equipo buscará aprovechar sus
+        oportunidades, mantener el orden en la cancha y competir
+        hasta el último momento.
+        </p>
+
+        <p>
+        Para Chivas, conseguir una victoria representa una oportunidad
+        de darle una alegría a su afición. Para Cruz Azul, ganar
+        significa demostrar su fortaleza y continuar con sus objetivos
+        deportivos.
+        </p>
+
+        <h2>Todo puede decidirse en la cancha</h2>
+
+        <p>
+        En el fútbol no hay resultados garantizados. La preparación,
+        el rendimiento de los jugadores y las decisiones durante
+        el encuentro pueden cambiar el rumbo de un partido.
+        </p>
+
+        <p>
+        Los aficionados estarán pendientes de cada jugada, cada
+        oportunidad y cada momento importante. La emoción de este
+        deporte está precisamente en que el resultado se define
+        jugando.
+        </p>
+
+        <h2>La pasión de las dos aficiones</h2>
+
+        <p>
+        Los colores rojiblancos y celestes representan a millones
+        de seguidores que viven el fútbol con entusiasmo. Cada
+        afición tiene sus recuerdos, sus celebraciones y sus
+        motivos para apoyar a su equipo.
+        </p>
+
+        <p>
+        Este encuentro es una nueva oportunidad para disfrutar
+        del fútbol mexicano y de la rivalidad deportiva entre
+        dos instituciones con una larga trayectoria.
+        </p>
+
+        <p>
+        Chivas y Cruz Azul vuelven a poner sobre la cancha sus
+        aspiraciones. La expectativa está presente y los aficionados
+        esperan un partido lleno de intensidad y buen fútbol.
+        </p>
+
+        <!-- ESPACIO PARA PUBLICIDAD:
+             Puedes colocar aquí tu anuncio existente.
+             No se agrega un nuevo script publicitario. -->
+        <div class="ig-match-ad">
+            <p>Espacio publicitario</p>
+        </div>
+
+        <h2>Disfruta el encuentro</h2>
+
+        <p>
+        Sigue las novedades del partido y consulta los canales
+        oficiales de transmisión para conocer dónde puedes verlo
+        de manera autorizada.
+        </p>
+
+        <button class="ig-match-live" type="button" disabled>
+            VER EL PARTIDO EN VIVO
+        </button>
+
+        <p style="text-align:center; font-size:12px; margin-top:12px;">
+            Enlace de transmisión pendiente.
+        </p>
+
+        <button class="ig-match-back" onclick="igCloseMatch()">
+            ← VOLVER A IMPAC GAMER
+        </button>
+
+    </article>
+</section>
+
+<script>
+function igOpenMatch() {
+    document.getElementById("ig-match-preview").style.display = "none";
+    document.getElementById("ig-match-article").style.display = "block";
+
+    document.getElementById("ig-match-section").scrollIntoView({
+        behavior: "smooth",
+        block: "start"
+    });
+}
+
+function igCloseMatch() {
+    document.getElementById("ig-match-article").style.display = "none";
+    document.getElementById("ig-match-preview").style.display = "block";
+
+    document.getElementById("ig-match-section").scrollIntoView({
+        behavior: "smooth",
+        block: "start"
+    });
+}
+</script>
+
+<!-- ===== FIN DE LA SECCIÓN ESPECIAL ===== -->
+    
 <script>
     function onCaptchaSuccess(token) {
         if (token) {
