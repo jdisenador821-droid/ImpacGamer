@@ -1162,9 +1162,7 @@ function igCloseMatch() {
         behavior:"smooth"
     });
 }
-<img src="file_00000000298481f5978d954134f2d509%20(1).gif"
-     alt="Chivas vs Cruz Azul"
-     style="width:100%; height:auto; display:block;">
+
 // ENLACES QUE SE ALTERNAN ANTES DEL PARTIDO
 const igLinks = [
     {
@@ -1182,7 +1180,9 @@ const igLinks = [
 // 20:00 = 8 PM en Playa del Carmen.
 // Es decir, una hora antes de las 9 PM locales.
 const FECHA_CAMBIO = "AAAA-MM-DDT20:00:00-05:00";
-
+<img src="file_00000000298481f5978d954134f2d509%20(1).gif"
+     alt="Chivas vs Cruz Azul"
+     style="width:100%; height:auto; display:block;">
 const igLiveUrl =
 "https://www.tvazteca.com/azteca7/kidsiete/envivo/";
 
@@ -1199,7 +1199,7 @@ function igUpdateMatchLink() {
 
     if (dateIsConfigured && new Date() >= changeDate) {
         button.href = igLiveUrl;
-        button.textContent = "VER AZTECA 7 EN VIVO";
+        button.textContent = "VER PARTIDO EN VIVO";
         return;
     }
 
